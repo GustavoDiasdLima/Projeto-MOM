@@ -2,12 +2,8 @@ import pika
 import json
 import time
 
-
-# Configuração da conexão com o RabbitMQ
-conexao = pika.BlockingConnection(
-    pika.ConnectionParameters(host="localhost",port=5672,credentials=pika.PlainCredentials("admin", "admin123")
-    )
-)
+conexao = pika.BlockingConnection(pika.ConnectionParameters(host="localhost",port=5672,credentials=pika.PlainCredentials("admin", "admin123"))
+) # Configuração da conexão com o RabbitMQ
 
 canal = conexao.channel()
 canal.queue_declare(queue="pedidos", durable=True) # Criação da fila de pedidos

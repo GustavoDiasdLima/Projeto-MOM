@@ -3,9 +3,7 @@ import json
 import time
 
 conexao = pika.BlockingConnection( # Conexão com o RabbitMQ
-    pika.ConnectionParameters(host="localhost", port=5672, credentials=pika.PlainCredentials("admin", "admin123")
-    )
-)
+    pika.ConnectionParameters(host="localhost", port=5672, credentials=pika.PlainCredentials("admin", "admin123")))
 
 canal = conexao.channel()
 canal.queue_declare(queue="pedidos", durable=True) # Garantir que a fila exista

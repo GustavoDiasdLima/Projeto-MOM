@@ -2,22 +2,10 @@ import pika
 import json
 import time
 
-
-# Conexão com o RabbitMQ
-conexao = pika.BlockingConnection(
-    pika.ConnectionParameters(
-        host="localhost",
-        port=5672,
-        credentials=pika.PlainCredentials(
-            "admin",
-            "admin123"
-        )
-    )
-)
+conexao = pika.BlockingConnection(pika.ConnectionParameters(host="localhost", port=5672, credentials=pika.PlainCredentials("admin", "admin123")) ) # Conexão com o RabbitMQ
 
 canal = conexao.channel()
 canal.queue_declare(queue="pedidos", durable=True) # Garantir que a fila exista
-
 canal.basic_qos(prefetch_count=1) # Receber apenas uma mensagem por vez
 
 def processar_pedido(ch, metodo, propriedades, corpo): # Função responsável pelo processamento
@@ -37,9 +25,7 @@ def processar_pedido(ch, metodo, propriedades, corpo): # Função responsável p
 
     ch.basic_ack(delivery_tag=metodo.delivery_tag)  # Confirmar que a mensagem foi processada
 
-
-# Registrar o consumidor
-canal.basic_consume(queue="pedidos", on_message_callback=processar_pedido, auto_ack=False)
+canal.basic_consume(queue="pedidos", on_message_callback=processar_pedido, auto_ack=False) # Registrar o consumidor
 print("CONSUMIDOR 1 aguardando pedidos...")
 try:
     canal.start_consuming()
